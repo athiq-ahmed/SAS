@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-15T09:07:28.521935Z",
+  "_captured_run_id": "r_afed47896c5c4e6ca328eaca952d65b5",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: There were 5 observations read from the data set WORK.ASSIGNMENT.",
+    "NOTE: There were 3 observations read from the data set WORK.ONE.",
+    "NOTE: There were 1 observations read from the data set WORK.CAT."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

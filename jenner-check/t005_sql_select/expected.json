@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-15T09:07:29.378474Z",
+  "_captured_run_id": "r_e5bc9e0a7ae141eba13f728104ceaa37",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Table WORK.FIRST created, with 5 columns and 0 rows.",
+    "NOTE: SQL table WORK.FIRST was created like:",
+    "NOTE: Table WORK.SECOND created, with 19 rows and 3 columns."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

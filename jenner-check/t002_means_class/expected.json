@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-15T09:07:30.471549Z",
+  "_captured_run_id": "r_2b3015fab2f643ffb5da278b41e13dce",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: There were 100 observations read from the data set WORK.MCLASS."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

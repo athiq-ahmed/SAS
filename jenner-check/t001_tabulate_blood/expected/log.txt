@@ -1,0 +1,181 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4
+5          data blood;
+6          input Subject Gender$ blood_Type$ age_Group$ WBC RBC Chol;
+7          cards;
+18         run;
+
+NOTE: The data set WORK.BLOOD has 10 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+19         proc print;
+20         run;
+
+NOTE: There were 10 observations read from the data set WORK.BLOOD.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21         *Any variable listed in a TABLE statement must be listed in a CLASS statement
+22         or a VAR statement;
+23         proc tabulate data = blood;
+24         class gender;
+25         tables gender;
+26         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27         /*Describing the Three PROC TABULATE Operators*/
+28
+29         *A space between variables in a TABLE statement is used to concatenate table values;
+30         proc tabulate data = blood format = 6.;
+31         class gender blood_type;
+32         tables gender blood_type;
+33         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34
+35         proc tabulate data = blood format = 6.;
+36         class gender blood_type;
+37         tables gender ,blood_type;
+38         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39
+40         proc tabulate data = blood format = 6.;
+41         class gender blood_type;
+42         tables gender*blood_type;
+43         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44         /*using the keyword ALL*/
+45         *When you place ALL after a variable name in a table request, PROC TABULATE includes a column
+46         representing all levels of the preceding variable;
+47         proc tabulate data = blood format = 6.;
+48         class gender blood_type;
+49         tables gender all ,blood_type all;
+50         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         /*descriptive statistics*/
+52         proc tabulate data = blood;
+53         var wbc rbc;
+54         tables wbc rbc;
+55         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56         proc tabulate data = blood;
+57         var rbc wbc;
+58         tables rbc*mean wbc*mean;
+59         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+60         proc tabulate data = blood;
+61         var rbc wbc;
+62         tables (rbc wbc)* (sum mean std);
+63         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+64         proc tabulate data = blood;
+65         class gender age_group;
+66         var rbc wbc;
+67         tables gender all ,(rbc wbc)* (sum mean std);
+68         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69         proc tabulate data = blood;
+70         class gender age_group;
+71         var rbc wbc;
+72         tables (gender all)*(age_group all) ,(rbc wbc)* (sum mean std);
+73         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+74         /*format*/
+75         proc tabulate data = blood;
+76         var rbc wbc;
+77         tables rbc*mean*f=7.2 wbc*mean*f=comma8.2;
+78         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79         /*renaming - keylabel*/
+80         proc tabulate data = blood;
+81         class gender age_group;
+82         var rbc wbc;
+83         tables (gender all)*(age_group all) ,(rbc wbc)* (sum mean std);
+84         keylabel all='Total' sum='Summation' mean='Average' std='Standard Deviation';
+85         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+86         /*Eliminating the N column in a PROC TABULATE table*/
+87         proc tabulate data = blood f=6.;
+88         class gender;
+89         tables gender*n=' ';
+90         /*keylabel n = ' ';*/
+91         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92         *The NOSEPS (no separators) procedure option removes the internal horizontal separator lines
+93         from the table, shortening the table considerably;
+94         proc tabulate data = blood noseps;
+95         class gender age_group;
+96         var rbc wbc;
+97         tables (gender all)*(age_group all) ,(rbc wbc)* (sum mean std);
+98         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+99         proc tabulate data = blood ;
+100        class gender age_group;
+101        var rbc wbc;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

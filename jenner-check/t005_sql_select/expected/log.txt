@@ -1,0 +1,60 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          PROC SQL;
+5          SELECT NAME,AGE,SEX
+6          FROM SASHELP.CLASS;
+7          QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+8
+9          PROC SQL;
+10         SELECT *
+11         FROM SASHELP.CLASS;
+12         QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+13
+14         						/*CREATING TABLE*/
+15
+16         PROC SQL;
+17         CREATE TABLE FIRST LIKE SASHELP.CLASS;
+NOTE: Table WORK.FIRST created, with 5 columns and 0 rows.
+18         DESCRIBE TABLE FIRST;
+NOTE: SQL table WORK.FIRST was created like:
+create table WORK.FIRST
+ (
+ Name char(8) label='Student Name',
+ Sex char(1) label='Gender',
+ Age num label='Age in years',
+ Height num label='Height in inches',
+ Weight num label='Weight in pounds'
+ );
+19         QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         * --> IT INDICATES TO DISPLAY ALL THE VARIABLES IN THE DSN;
+22
+23         PROC SQL;
+24         CREATE TABLE SECOND AS
+25         SELECT NAME,AGE,SEX
+26         FROM SASHELP.CLASS;
+NOTE: Table WORK.SECOND created, with 19 rows and 3 columns.
+27         SELECT * FROM SECOND;
+28         QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
