@@ -1,0 +1,34 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data modelling;
+5          input invoice horsepower mpg_city mpg_highway weight;
+6          cards;
+15         ;
+16         run;
+
+NOTE: The data set WORK.MODELLING has 8 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17         proc reg data=modelling outest=est;
+18         model invoice = horsepower mpg_city mpg_highway weight / selection=adjrsq sse aic bic sbc adjrsq cp rmse;
+19         run; quit;
+NOTE: The data set WORK.EST has 15 observations and 20 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20         proc reg data=modelling outest=est0;
+21         model invoice = horsepower mpg_city mpg_highway weight / noint selection=adjrsq sse aic bic sbc adjrsq cp rmse;
+22         run; quit;
+NOTE: The data set WORK.EST0 has 15 observations and 20 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

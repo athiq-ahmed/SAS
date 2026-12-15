@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-15T09:07:27.461148Z",
+  "_captured_run_id": "r_a16eb6fda82a4b9f8e5bc17009dd55fe",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: There were 10 observations read from the data set WORK.BLOOD."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

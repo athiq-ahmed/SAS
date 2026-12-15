@@ -1,0 +1,138 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data assignment;
+5          input name $;
+6          s1 = substr(name,1,1);
+7          s2 = substr(name,2);
+8          up= upcase(s1);
+9          low=lowcase(s2);
+10         con = cats(up,low);
+11         cards;
+17          ;
+18         run;
+
+NOTE: The data set WORK.ASSIGNMENT has 5 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+19         proc print data = assignment;
+20         run;
+
+NOTE: There were 5 observations read from the data set WORK.ASSIGNMENT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21         data one;
+22         infile cards;
+23         input name $ s1 s2 @@;
+24         cards;
+27         ;
+28         run;
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.ONE has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29         proc print data = one;
+30         run;
+
+NOTE: There were 3 observations read from the data set WORK.ONE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31         data cat;
+32         x0 = ' my ';
+33         x1 = ' sas ';
+34         x2 = ' program ';
+35         up1 = upcase(x0);
+36         up2 = upcase(x1);
+37         up3 = upcase(x2);
+38         r1 = cats(up1,'*',up2,'#',up3);
+39         r2 = cat(up1,'*',up2,'#',up3);
+40         run;
+
+NOTE: The data set WORK.CAT has 1 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41         proc print data = cat;
+42         run;
+
+NOTE: There were 1 observations read from the data set WORK.CAT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44         /*date function*/
+45
+46         *day() month() year() qtr() week()
+47         today() date() time() datetime()
+48         weekday()
+49         datejul()
+50         intck()
+51         intnx()
+52         yrdif()
+53         ;
+54         data date_func;
+55         tod = '22apr22'd;
+56         dd = day(tod);
+57         mm = month(tod);
+58         yy = year(tod);
+59         qq = qtr(tod);
+60         ww = week(tod);
+61         run;
+
+NOTE: The data set WORK.DATE_FUNC has 1 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62         proc print data = date_func;
+63         format tod date7.;
+64         run;
+
+NOTE: There were 1 observations read from the data set WORK.DATE_FUNC.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65         data date_func1;
+66         tod = 18663;
+67         dd = day(tod);
+68         mm = month(tod);
+69         yy = year(tod);
+70         qq = qtr(tod);
+71         ww = week(tod);
+72         run;
+
+NOTE: The data set WORK.DATE_FUNC1 has 1 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+73         proc print data = date_func1;
+
+NOTE: There were 1 observations read from the data set WORK.DATE_FUNC1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

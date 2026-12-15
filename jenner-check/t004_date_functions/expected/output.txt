@@ -1,0 +1,40 @@
+                                                   The Jenner System              09:07 Tuesday, December 15, 2026     1
+
+                                 Obs    name      s1    s2       up    low      con
+
+                                  1     Dhoni     D     honi     D     honi     Dhoni
+                                  2     SEHWAG    S     EHWAG    S     ehwag    Sehwag
+                                  3     sachin    s     achin    S     achin    Sachin
+                                  4     VIRAT     V     IRAT     V     irat     Virat
+                                  5     raina     r     aina     R     aina     Raina
+
+
+                                                   The Jenner System              09:07 Tuesday, December 15, 2026     2
+
+                                                Obs    name    s1    s2
+
+                                                 1      a      12    24
+                                                 2      b      24    25
+                                                 3      c      14    45
+
+
+                                                   The Jenner System              09:07 Tuesday, December 15, 2026     3
+
+           Obs    x0     x1      x2          up1    up2     up3         r1                r2
+
+            1      my     sas     program     MY     SAS     PROGRAM    MY*SAS#PROGRAM     MY * SAS # PROGRAM
+
+
+                                                   The Jenner System              09:07 Tuesday, December 15, 2026     4
+
+                                     Obs        tod    dd    mm     yy     qq    ww
+
+                                      1     22APR22    22     4    2022     2    16
+
+
+                                                   The Jenner System              09:07 Tuesday, December 15, 2026     5
+
+                                      Obs     tod     dd    mm     yy     qq    ww
+
+                                       1     18663     5     2    2011     1     5
+
